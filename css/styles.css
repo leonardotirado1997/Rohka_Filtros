@@ -1451,16 +1451,12 @@ footer {
 }
 
 /* Slogan principal das gaiolas */
-.main-slogan {
-  margin-top: 18px;
-  padding: 13px 18px;
-  border-left: 4px solid var(--orange);
-  background: #f4f8fc;
-  color: var(--navy);
-  border-radius: 0 9px 9px 0;
+.products-note {
+  margin: 32px 0 0;
+  max-width: 720px;
+  color: var(--muted);
   font-size: 15px;
-  font-weight: 900;
-  max-width: 620px;
+  line-height: 1.6;
 }
 
 /* WhatsApp lateral */
@@ -1521,10 +1517,6 @@ footer {
   .whatsapp-icon {
     width: 40px;
     height: 40px
-  }
-
-  .main-slogan {
-    font-size: 13px
   }
 }
 
@@ -1871,39 +1863,6 @@ footer {
   }
 }
 
-.portfolio-specs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 0 0 24px;
-}
-
-.portfolio-specs>div {
-  background: #f3f7fb;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 17px 18px;
-}
-
-.portfolio-specs strong {
-  display: block;
-  color: var(--navy);
-  font-size: 13px;
-  margin-bottom: 5px;
-}
-
-.portfolio-specs span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-@media(max-width:900px) {
-  .portfolio-specs {
-    grid-template-columns: 1fr
-  }
-}
-
 /* Layout mais compacto */
 .measurements-compact {
   margin-top: 28px;
@@ -2162,18 +2121,6 @@ footer {
   max-width: 920px
 }
 
-.other-product-icon {
-  width: 54px;
-  height: 54px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: #0b347e;
-  color: #fff;
-  font-size: 25px;
-  margin-bottom: 14px;
-}
-
 .other-products-intro h3 {
   color: var(--navy);
   font-size: 38px;
@@ -2238,44 +2185,9 @@ footer {
   margin-top: 0
 }
 
-.other-products-buy {
-  grid-column: 1/-1;
-  background: #0b347e;
-  color: #fff;
-  border-radius: 16px;
-  padding: 22px 24px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap
-}
-
-.other-products-buy strong {
-  font-size: 18px
-}
-
-.other-products-buy span {
-  font-size: 13px;
-  line-height: 1.5;
-  flex: 1;
-  min-width: 260px
-}
-
-.other-products-buy .btn {
-  margin-left: auto
-}
-
 @media(max-width:900px) {
   .other-products-cards {
     grid-template-columns: 1fr
-  }
-
-  .other-products-buy {
-    grid-column: auto
-  }
-
-  .other-products-buy .btn {
-    margin-left: 0
   }
 }
 
@@ -3229,8 +3141,7 @@ address.contact-info {
   }
 
   .hero-actions .btn,
-  .measurements-compact .btn,
-  .other-products-buy .btn {
+  .measurements-compact .btn {
     width: 100%;
   }
 

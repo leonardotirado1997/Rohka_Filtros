@@ -2,8 +2,6 @@
   var header = document.querySelector(".header");
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.querySelector(".nav-links");
-  var WHATSAPP = "5541984840404";
-
   function syncHeaderOffset() {
     if (!header) return;
     document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
@@ -114,37 +112,13 @@
     });
   });
 
-  var form = document.querySelector(".contact-form");
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var nome = document.getElementById("nome").value.trim();
-      var empresa = document.getElementById("empresaForm").value.trim();
-      var email = document.getElementById("email").value.trim();
-      var mensagem = document.getElementById("mensagem").value.trim().slice(0, 1200);
-      var lines = [
-        "Olá, ROHKA! Gostaria de solicitar um orçamento.",
-        "Nome: " + nome,
-        empresa ? "Empresa: " + empresa : "",
-        "E-mail: " + email,
-        "Mensagem: " + mensagem
-      ].filter(Boolean);
-      var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
-      var opened = window.open(url, "_blank", "noopener,noreferrer");
-      if (!opened) window.location.href = url;
-    });
-  }
-
   var sectionLinks = Array.prototype.slice.call(nav ? nav.querySelectorAll("a[href^='#']") : []).filter(function (link) {
-    return link.getAttribute("href") !== "#inicio" && !link.classList.contains("nav-cta");
+    return link.getAttribute("href") !== "#inicio";
   });
 
   var sections = sectionLinks.map(function (link) {
     return document.querySelector(link.getAttribute("href"));
   }).filter(Boolean);
-  var contato = document.getElementById("contato");
-  if (contato) sections.push(contato);
-  var cta = nav ? nav.querySelector(".nav-cta") : null;
 
   function updateActiveSection() {
     if (!sections.length) return;
@@ -159,12 +133,6 @@
       if (selected) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
-    if (cta) {
-      var onContact = current === "contato";
-      cta.classList.toggle("is-active", onContact);
-      if (onContact) cta.setAttribute("aria-current", "true");
-      else cta.removeAttribute("aria-current");
-    }
   }
 
   updateActiveSection();
