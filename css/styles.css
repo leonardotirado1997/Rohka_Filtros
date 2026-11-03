@@ -3732,6 +3732,120 @@ img.zoomable {
   max-width: min(720px, calc(100vw - 176px));
 }
 
+html.lightbox-open,
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.media-lightbox {
+  z-index: 10000;
+  padding: 48px 72px 36px;
+}
+
+.media-lightbox-figure {
+  width: min(100%, calc(100vw - 144px));
+  height: calc(100vh - 96px);
+  max-height: calc(100vh - 96px);
+  justify-content: center;
+}
+
+.media-lightbox-figure img {
+  width: 100%;
+  height: calc(100% - 28px);
+  max-width: 100%;
+  max-height: calc(100% - 28px);
+  object-fit: contain;
+}
+
+.quote-card h3 {
+  margin-top: 0;
+}
+
+.quote-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quote-brand svg {
+  width: 16px;
+  height: 16px;
+  color: #68c6ef;
+  flex: 0 0 auto;
+}
+
+.company-environment {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 650px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.company-environment svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--green);
+  flex: 0 0 auto;
+}
+
+.company-environment strong {
+  display: block;
+  color: var(--navy);
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.company-environment p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.footer-grid {
+  flex-wrap: wrap;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d5e2f5;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.footer-contact a:hover {
+  color: #fff;
+}
+
+.footer-contact .icon {
+  width: 16px;
+  height: 16px;
+  color: #68c6ef;
+}
+
+@media (max-width: 800px) {
+  .footer-contact {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  .footer-social {
+    order: 4;
+  }
+}
+
 .media-lightbox-nav[hidden],
 .media-lightbox-figure figcaption[hidden] {
   display: none !important;
@@ -3748,9 +3862,17 @@ img.zoomable {
     transform: none;
   }
 
+  .media-lightbox-figure {
+    width: 100%;
+    height: calc(100vh - 148px);
+    max-height: calc(100vh - 148px);
+  }
+
   .media-lightbox-figure img {
-    max-width: calc(100vw - 24px);
-    max-height: calc(100vh - 168px);
+    width: 100%;
+    height: calc(100% - 28px);
+    max-width: 100%;
+    max-height: calc(100% - 28px);
   }
 
   .media-lightbox-figure figcaption {

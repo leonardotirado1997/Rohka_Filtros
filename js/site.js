@@ -144,26 +144,12 @@
   var lightboxIndex = 0;
   var lightboxTrigger = null;
   var lightboxSwipe = false;
-
-  function lightboxLimits() {
-    var narrow = window.innerWidth < 700;
-    return {
-      width: window.innerWidth - (narrow ? 24 : 176),
-      height: window.innerHeight - (narrow ? 168 : 112)
-    };
-  }
-
-  function fitLightboxImage(image) {
-    var limits = lightboxLimits();
-    var naturalWidth = image.naturalWidth || limits.width;
-    var naturalHeight = image.naturalHeight || limits.height;
-    image.style.maxWidth = Math.min(naturalWidth, limits.width) + "px";
-    image.style.maxHeight = Math.min(naturalHeight, limits.height) + "px";
-  }
+  var lightboxOpenedAt = 0;
 
   function closeLightbox() {
     if (!lightbox || lightbox.hidden) return;
     lightbox.hidden = true;
+    document.documentElement.classList.remove("lightbox-open");
     document.body.classList.remove("lightbox-open");
     var image = lightbox.querySelector("img");
     if (image) image.removeAttribute("src");
@@ -178,12 +164,12 @@
     var single = lightboxItems.length < 2;
     lightbox.querySelector("[data-lightbox-prev]").hidden = single;
     lightbox.querySelector("[data-lightbox-next]").hidden = single;
+    image.style.maxWidth = "";
+    image.style.maxHeight = "";
     image.alt = item.alt || "";
     caption.textContent = item.caption || "";
     caption.hidden = !item.caption;
-    image.onload = function () { fitLightboxImage(image); };
     image.src = item.src;
-    if (image.complete) fitLightboxImage(image);
   }
 
   function openLightbox(items, index, trigger) {
@@ -193,7 +179,9 @@
     lightboxTrigger = trigger || null;
     renderLightbox();
     lightbox.hidden = false;
+    document.documentElement.classList.add("lightbox-open");
     document.body.classList.add("lightbox-open");
+    lightboxOpenedAt = Date.now();
     var closeButton = lightbox.querySelector(".media-lightbox-close");
     if (closeButton) closeButton.focus();
   }
@@ -292,6 +280,15 @@
     var delta = 0;
     var dragging = false;
     var pointerId = null;
+    var pressedSlide = null;
+
+    function productionItems() {
+      return slides.map(function (slide) {
+        var image = slide.querySelector("img");
+        var caption = slide.querySelector("figcaption");
+        return imageItem(image, caption ? caption.textContent.trim() : "");
+      });
+    }
 
     track.addEventListener("pointerdown", function (event) {
       if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -299,6 +296,7 @@
       pointerId = event.pointerId;
       startX = event.clientX;
       delta = 0;
+      pressedSlide = event.target.closest("[data-lightbox-index]");
       try { track.setPointerCapture(event.pointerId); } catch (error) {}
       track.style.transition = "none";
     });
@@ -313,28 +311,28 @@
     function endDrag(event) {
       if (!dragging || event.pointerId !== pointerId) return;
       dragging = false;
-      if (Math.abs(delta) > 8) suppressClick = true;
+      if (Math.abs(delta) > 12) suppressClick = true;
       if (Math.abs(delta) > 48) go(index + (delta < 0 ? 1 : -1));
       else apply(true);
       delta = 0;
     }
 
     track.addEventListener("pointerup", endDrag);
-    track.addEventListener("pointercancel", endDrag);
+    track.addEventListener("pointercancel", function (event) {
+      pressedSlide = null;
+      endDrag(event);
+    });
     track.addEventListener("click", function (event) {
+      var opener = pressedSlide || event.target.closest("[data-lightbox-index]");
+      pressedSlide = null;
       if (suppressClick) {
         suppressClick = false;
         event.preventDefault();
         return;
       }
-      var opener = event.target.closest("[data-lightbox-index]");
       if (!opener) return;
-      var items = slides.map(function (slide) {
-        var image = slide.querySelector("img");
-        var caption = slide.querySelector("figcaption");
-        return imageItem(image, caption ? caption.textContent.trim() : "");
-      });
-      openLightbox(items, Number(opener.getAttribute("data-lightbox-index")), opener);
+      event.preventDefault();
+      openLightbox(productionItems(), Number(opener.getAttribute("data-lightbox-index")), opener);
     });
 
     if (window.ResizeObserver) new ResizeObserver(layout).observe(viewport);
@@ -345,7 +343,7 @@
 
   if (lightbox) {
     lightbox.addEventListener("click", function (event) {
-      if (lightboxSwipe) {
+      if (!event.target.closest("[data-lightbox-close]") && (lightboxSwipe || Date.now() - lightboxOpenedAt < 350)) {
         lightboxSwipe = false;
         return;
       }
@@ -370,10 +368,6 @@
       stepLightbox(distance < 0 ? 1 : -1);
     });
     lightbox.addEventListener("pointercancel", function () { swipeStart = null; });
-    window.addEventListener("resize", function () {
-      if (lightbox.hidden) return;
-      fitLightboxImage(lightbox.querySelector("img"));
-    });
   }
 
   document.querySelectorAll(".product-main-image").forEach(function (frame) {
