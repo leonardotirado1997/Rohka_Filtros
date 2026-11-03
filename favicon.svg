@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Gaiola para filtro de mangas">
+  <rect width="32" height="32" rx="7" fill="#08296e"/>
+  <g fill="none" stroke="#e7eef6" stroke-width="1.45" stroke-linecap="round">
+    <path d="M11.2 8.1v16.4"/>
+    <path d="M14.4 7.3v18"/>
+    <path d="M17.6 7.3v18"/>
+    <path d="M20.8 8.1v16.4"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <ellipse cx="16" cy="8.2" rx="6.7" ry="2.15" stroke="#f7fafc" stroke-width="1.55"/>
+    <ellipse cx="16" cy="16.1" rx="6.9" ry="2.25" stroke="#ff6b00" stroke-width="1.8"/>
+    <ellipse cx="16" cy="24.1" rx="6.7" ry="2.15" stroke="#f7fafc" stroke-width="1.55"/>
+  </g>
+</svg>
