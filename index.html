@@ -43,7 +43,7 @@
   <header class="header" id="inicio">
     <div class="container nav">
       <a class="brand brand-logo" href="#inicio" aria-label="Rohka Filtros Industriais">
-        <img decoding="async" src="assets/logo/LogoRohka.jpeg" alt="Rohka Filtros Industriais">
+        <img decoding="async" src="assets/logo/LogoRohka_SEMFUNDO.png" alt="Rohka Filtros Industriais">
       </a>
       <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
         <span class="menu-toggle-bars" aria-hidden="true"></span>
@@ -51,7 +51,6 @@
       <nav class="nav-links" id="menu-principal" aria-label="Seções da página">
         <a href="#produtos">Produtos</a>
         <a href="#producao">Produção</a>
-        <a href="#instalacao">Instalação</a>
         <a href="#diferenciais">Diferenciais</a>
         <a href="#aplicacoes">Aplicações</a>
         <a href="#empresa">Sobre</a>
@@ -130,6 +129,7 @@
             </p>
           </div>
         </div>
+        <p class="products-note">Escolha a configuração adequada ao seu filtro, manga, processo e ambiente de operação.</p>
 
         <div class="products-tabs">
           <div class="product-tabs-nav" role="tablist" aria-label="Produtos Rohka Filtros">
@@ -412,82 +412,138 @@
             </div>
           </div>
         </div>
-        <p class="products-note">Escolha a configuração adequada ao seu filtro, manga, processo e ambiente de operação.</p>
       </div>
 
       <div class="photo-gallery production-gallery" id="producao">
         <div class="gallery-intro">
-          <span class="eyebrow blue">PRODUÇÃO ROHKA FILTROS</span>
-          <h3>Produção real<br><span>Qualidade que você pode ver</span></h3>
-          <p>Veja de perto nossa produção, estoque, acabamento, montagem e preparação das gaiolas para filtros de
-            mangas.</p>
-        </div>
-
-        <div class="production-media-tabs" role="tablist" aria-label="Produção Rohka Filtros">
-          <button type="button" class="production-media-tab active" id="tab-producao-fotos" data-production-view="fotos" role="tab" aria-selected="true" aria-controls="production-fotos">Fotos
-            da produção</button>
-          <button type="button" class="production-media-tab" id="tab-producao-videos" data-production-view="videos" role="tab" aria-selected="false" aria-controls="production-videos">Vídeos da
-            produção</button>
-        </div>
-
-        <div class="production-view active" id="production-fotos" role="tabpanel" aria-labelledby="tab-producao-fotos">
-          <div class="production-grid">
-            <figure><img loading="lazy" decoding="async" src="assets/images/producao-01.png" alt="Produção e estoque de gaiolas Rohka Filtros">
-              <figcaption>Produção e estoque</figcaption>
-            </figure>
-            <figure><img loading="lazy" decoding="async" src="assets/images/producao-02.png" alt="Gaiolas industriais em estoque">
-              <figcaption>Gaiolas para filtros de mangas</figcaption>
-            </figure>
-            <figure><img loading="lazy" decoding="async" src="assets/images/producao-03.png" alt="Gaiolas com colarinhos e componentes">
-              <figcaption>Colarinhos e componentes</figcaption>
-            </figure>
-            <figure><img loading="lazy" decoding="async" src="assets/images/producao-04.png" alt="Gaiolas embaladas para transporte">
-              <figcaption>Preparação para transporte</figcaption>
-            </figure>
-            <figure><img loading="lazy" decoding="async" src="assets/images/producao-05.png" alt="Venturi e componentes para gaiolas">
-              <figcaption>Venturi e componentes</figcaption>
-            </figure>
-            <figure><img loading="lazy" decoding="async" src="assets/images/producao-06.png" alt="Gaiolas produzidas sob medida">
-              <figcaption>Fabricação sob medida</figcaption>
-            </figure>
-            <figure><img loading="lazy" decoding="async" src="assets/images/producao-07.png" alt="Carregamento das Gaiolas Rohka Filtros">
-              <figcaption>Carregamento das Gaiolas Rohka Filtros</figcaption>
-            </figure>
-            <figure><img loading="lazy" decoding="async" src="assets/images/producao-08.png" alt="Carregamento das Gaiolas Rohka Filtros">
-              <figcaption>Carregamento das Gaiolas Rohka Filtros</figcaption>
-            </figure>
+          <div class="container">
+            <h3>Produção real<br><span>Qualidade que você pode ver</span></h3>
+            <p>Veja de perto nossa produção, estoque, acabamento, montagem e preparação das gaiolas para filtros de
+              mangas.</p>
           </div>
         </div>
 
-        <div class="production-view" id="production-videos" role="tabpanel" aria-labelledby="tab-producao-videos" aria-hidden="true">
-          <div class="production-video-feature">
-            <div class="production-video-main">
-              <video controls preload="metadata" poster="assets/video/video-rohka-venturi-poster.jpg" playsinline title="Montagem do venturi na gaiola — produção Rohka Filtros">
-                <source src="assets/video/rohka-producao-venturi.mp4" type="video/mp4">
-                Seu navegador não suporta a reprodução de vídeos.
-              </video>
-            </div>
-            <div class="production-video-copy">
-              <span class="eyebrow blue">VÍDEO PRINCIPAL</span>
-              <h3>Montagem do venturi na gaiola</h3>
-              <p>Um registro real da produção Rohka Filtros, mostrando a montagem do venturi e o trabalho da equipe na
-                preparação das gaiolas para filtros de mangas.</p>
-              <strong>Fabricação real, feita por quem entende de filtragem industrial</strong>
-            </div>
+        <div class="container production-body">
+          <div class="production-media-tabs" role="tablist" aria-label="Produção Rohka Filtros">
+            <button type="button" class="production-media-tab active" id="tab-producao-fotos" data-production-view="fotos" role="tab" aria-selected="true" aria-controls="production-fotos">Fotos
+              da produção</button>
+            <button type="button" class="production-media-tab" id="tab-producao-videos" data-production-view="videos" role="tab" aria-selected="false" aria-controls="production-videos">Vídeos da
+              produção</button>
           </div>
 
-          <div class="production-video-secondary">
-            <div class="production-video-card">
-              <video controls preload="metadata" poster="assets/video/video-rohka-gaiola-poster.jpg" playsinline title="Construção do corpo da gaiola — produção Rohka Filtros">
-                <source src="assets/video/rohka-producao-gaiola.mp4" type="video/mp4">
-                Seu navegador não suporta a reprodução de vídeos.
-              </video>
-              <div>
-                <span class="eyebrow blue">FABRICAÇÃO</span>
-                <h4>Construção do corpo da gaiola</h4>
-                <p>Processo de fabricação do corpo da gaiola, com montagem das longarinas e utilização de maquinário na
-                  produção.</p>
+          <div class="production-view active" id="production-fotos" role="tabpanel" aria-labelledby="tab-producao-fotos">
+            <div class="production-carousel" data-production-carousel>
+              <button type="button" class="production-carousel-arrow prev" data-carousel-prev aria-label="Foto anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="production-carousel-viewport">
+                <div class="production-carousel-track">
+                  <figure class="production-slide">
+                    <button type="button" class="production-slide-open" data-lightbox-index="0" aria-label="Ampliar foto: Produção e estoque">
+                      <img decoding="async" src="assets/images/producao-01.png" alt="Produção e estoque de gaiolas Rohka Filtros">
+                    </button>
+                    <figcaption>Produção e estoque</figcaption>
+                  </figure>
+                  <figure class="production-slide">
+                    <button type="button" class="production-slide-open" data-lightbox-index="1" aria-label="Ampliar foto: Gaiolas para filtros de mangas">
+                      <img decoding="async" src="assets/images/producao-02.png" alt="Gaiolas industriais em estoque">
+                    </button>
+                    <figcaption>Gaiolas para filtros de mangas</figcaption>
+                  </figure>
+                  <figure class="production-slide">
+                    <button type="button" class="production-slide-open" data-lightbox-index="2" aria-label="Ampliar foto: Colarinhos e componentes">
+                      <img decoding="async" src="assets/images/producao-03.png" alt="Gaiolas com colarinhos e componentes">
+                    </button>
+                    <figcaption>Colarinhos e componentes</figcaption>
+                  </figure>
+                  <figure class="production-slide">
+                    <button type="button" class="production-slide-open" data-lightbox-index="3" aria-label="Ampliar foto: Preparação para transporte">
+                      <img loading="lazy" decoding="async" src="assets/images/producao-04.png" alt="Gaiolas embaladas para transporte">
+                    </button>
+                    <figcaption>Preparação para transporte</figcaption>
+                  </figure>
+                  <figure class="production-slide">
+                    <button type="button" class="production-slide-open" data-lightbox-index="4" aria-label="Ampliar foto: Venturi e componentes">
+                      <img loading="lazy" decoding="async" src="assets/images/producao-05.png" alt="Venturi e componentes para gaiolas">
+                    </button>
+                    <figcaption>Venturi e componentes</figcaption>
+                  </figure>
+                  <figure class="production-slide">
+                    <button type="button" class="production-slide-open" data-lightbox-index="5" aria-label="Ampliar foto: Fabricação sob medida">
+                      <img loading="lazy" decoding="async" src="assets/images/producao-06.png" alt="Gaiolas produzidas sob medida">
+                    </button>
+                    <figcaption>Fabricação sob medida</figcaption>
+                  </figure>
+                  <figure class="production-slide">
+                    <button type="button" class="production-slide-open" data-lightbox-index="6" aria-label="Ampliar foto: Carregamento das Gaiolas Rohka Filtros">
+                      <img loading="lazy" decoding="async" src="assets/images/producao-07.png" alt="Carregamento das Gaiolas Rohka Filtros">
+                    </button>
+                    <figcaption>Carregamento das Gaiolas Rohka Filtros</figcaption>
+                  </figure>
+                  <figure class="production-slide">
+                    <button type="button" class="production-slide-open" data-lightbox-index="7" aria-label="Ampliar foto: Carregamento das Gaiolas Rohka Filtros">
+                      <img loading="lazy" decoding="async" src="assets/images/producao-08.png" alt="Carregamento das Gaiolas Rohka Filtros">
+                    </button>
+                    <figcaption>Carregamento das Gaiolas Rohka Filtros</figcaption>
+                  </figure>
+                </div>
               </div>
+              <button type="button" class="production-carousel-arrow next" data-carousel-next aria-label="Próxima foto">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6.5 5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="production-carousel-dots" role="tablist" aria-label="Posição das fotos"></div>
+            </div>
+          </div>
+
+          <div class="production-view" id="production-videos" role="tabpanel" aria-labelledby="tab-producao-videos" aria-hidden="true">
+            <div class="production-videos">
+              <article class="production-video-card">
+                <div class="production-video-frame">
+                <video class="is-portrait" controls preload="metadata" poster="assets/video/video-rohka-venturi-poster.jpg" playsinline title="Montagem do venturi na gaiola — produção Rohka Filtros">
+                  <source src="assets/video/rohka-producao-venturi.mp4" type="video/mp4">
+                  Seu navegador não suporta a reprodução de vídeos.
+                </video>
+                </div>
+                <div>
+                  <span class="eyebrow blue">VÍDEO PRINCIPAL</span>
+                  <h3>Montagem do venturi na gaiola</h3>
+                  <p>Um registro real da produção Rohka Filtros, mostrando a montagem do venturi e o trabalho da equipe na
+                    preparação das gaiolas para filtros de mangas.</p>
+                  <strong>Fabricação real, feita por quem entende de filtragem industrial</strong>
+                </div>
+              </article>
+              <article class="production-video-card">
+                <div class="production-video-frame">
+                <video class="is-landscape" controls preload="metadata" poster="assets/video/video-rohka-gaiola-poster.jpg" playsinline title="Construção do corpo da gaiola — produção Rohka Filtros">
+                  <source src="assets/video/rohka-producao-gaiola.mp4" type="video/mp4">
+                  Seu navegador não suporta a reprodução de vídeos.
+                </video>
+                </div>
+                <div>
+                  <span class="eyebrow blue">FABRICAÇÃO</span>
+                  <h4>Construção do corpo da gaiola</h4>
+                  <p>Processo de fabricação do corpo da gaiola, com montagem das longarinas e utilização de maquinário na
+                    produção.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="production-installation" id="instalacao">
+            <div class="installation-copy">
+              <span class="eyebrow orange-text">INSTALAÇÃO E EXPANSÃO</span>
+              <h2>Suporte para colocar sua solução em operação</h2>
+              <p>Atuamos com soluções e componentes para instalação, adequação e expansão de sistemas de filtros de mangas,
+                conforme as necessidades de cada aplicação industrial.</p>
+              <div class="installation-points">
+                <span>✓ Instalação e adequação de componentes</span>
+                <span>✓ Apoio em substituições e ampliações</span>
+                <span>✓ Soluções compatíveis com o sistema existente</span>
+              </div>
+            </div>
+            <div class="installation-media">
+              <img loading="lazy" decoding="async" src="assets/images/instalacao-expansao-01.png" alt="Instalação de componentes em filtro de mangas">
+              <span>Aplicação e manutenção em sistema de filtragem industrial</span>
             </div>
           </div>
         </div>
@@ -507,36 +563,6 @@
         </div>
       </div>
 
-      <div class="measurements-compact">
-        <div>
-          <span class="eyebrow orange-text">DIMENSIONAMENTO</span>
-          <h3>Diversas medidas e configurações</h3>
-        </div>
-        <p>Gaiolas sob medida em diferentes diâmetros, comprimentos e configurações — inteiras, bipartidas ou
-          tripartidas.</p>
-        <a href="https://wa.me/5541984840404?text=Ol%C3%A1%2C%20ROHKA!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Enviar medidas →</a>
-      </div>
-
-    </section>
-
-    <section class="installation-section" id="instalacao">
-      <div class="container installation-wrap">
-        <div class="installation-copy">
-          <span class="eyebrow orange-text">INSTALAÇÃO E EXPANSÃO</span>
-          <h2>Suporte para colocar sua solução em operação</h2>
-          <p>Atuamos com soluções e componentes para instalação, adequação e expansão de sistemas de filtros de mangas,
-            conforme as necessidades de cada aplicação industrial.</p>
-          <div class="installation-points">
-            <span>✓ Instalação e adequação de componentes</span>
-            <span>✓ Apoio em substituições e ampliações</span>
-            <span>✓ Soluções compatíveis com o sistema existente</span>
-          </div>
-        </div>
-        <div class="installation-media">
-          <img loading="lazy" decoding="async" src="assets/images/instalacao-expansao-01.png" alt="Instalação de componentes em filtro de mangas">
-          <span>Aplicação e manutenção em sistema de filtragem industrial</span>
-        </div>
-      </div>
     </section>
 
     <section class="dark-section" id="diferenciais">
@@ -709,7 +735,7 @@
   <footer>
     <div class="container footer-grid">
       <a class="brand brand-logo" href="#inicio" aria-label="Rohka Filtros Industriais">
-        <img decoding="async" src="assets/logo/LogoRohka.jpeg" alt="Rohka Filtros Industriais">
+        <img decoding="async" src="assets/logo/LogoRohka_SEMFUNDO.png" alt="Rohka Filtros Industriais">
       </a>
       <p>Gaiolas • Filtragem • Soluções industriais</p>
       <div class="footer-social">
@@ -726,6 +752,22 @@
       </div>
     </div>
   </footer>
+
+  <div class="media-lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button type="button" class="media-lightbox-close" data-lightbox-close aria-label="Fechar imagem">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="media-lightbox-nav prev" data-lightbox-prev aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <figure class="media-lightbox-figure">
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="media-lightbox-nav next" data-lightbox-next aria-label="Próxima foto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6.5 5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
 
   <a class="whatsapp-float"
     href="https://wa.me/5541984840404?text=Ol%C3%A1%2C%20ROHKA!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
