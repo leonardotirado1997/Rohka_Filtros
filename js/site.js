@@ -423,4 +423,48 @@
 
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!motionQuery.matches && "IntersectionObserver" in window) {
+    var revealNodes = document.querySelectorAll([
+      "#produtos .section-heading",
+      ".products-note",
+      ".gallery-intro .container",
+      ".production-carousel",
+      ".production-videos",
+      ".production-installation",
+      ".spec-panel",
+      ".benefit",
+      ".benefit-wide",
+      "#aplicacoes .section-heading",
+      ".application",
+      ".catalog-copy",
+      ".catalog-image",
+      ".company-copy",
+      ".quote-card",
+      ".company-environment"
+    ].join(","));
+    var revealList = Array.prototype.slice.call(revealNodes);
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        entry.target.addEventListener("animationend", function () {
+          entry.target.classList.add("settled");
+        }, { once: true });
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+    revealList.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      var seen = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+      if (seen) return;
+      var order = revealList.filter(function (other) {
+        return other.parentElement === el.parentElement;
+      }).indexOf(el);
+      el.style.animationDelay = Math.min(Math.max(order, 0), 6) * 70 + "ms";
+      el.classList.add("reveal");
+      revealObserver.observe(el);
+    });
+  }
 })();
