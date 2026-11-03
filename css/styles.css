@@ -3680,3 +3680,80 @@ body.lightbox-open {
     max-height: calc(100vh - 120px);
   }
 }
+
+#diferenciais .section-heading {
+  display: block;
+  margin-bottom: 32px;
+}
+
+.benefit-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 18px;
+  color: #68c6ef;
+  line-height: 0;
+}
+
+.benefit-icon svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.application h3 {
+  margin-top: 0;
+}
+
+.product-main-image,
+img.zoomable {
+  cursor: zoom-in;
+}
+
+.media-lightbox {
+  padding: 24px 88px 28px;
+  background: rgba(6, 16, 36, .9);
+}
+
+.media-lightbox-figure {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+.media-lightbox-figure img {
+  max-width: calc(100vw - 176px);
+  max-height: calc(100vh - 112px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.media-lightbox-figure figcaption {
+  max-width: min(720px, calc(100vw - 176px));
+}
+
+.media-lightbox-nav[hidden],
+.media-lightbox-figure figcaption[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .media-lightbox {
+    padding: 56px 12px 76px;
+  }
+
+  .media-lightbox-nav {
+    top: auto;
+    bottom: 14px;
+    transform: none;
+  }
+
+  .media-lightbox-figure img {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 168px);
+  }
+
+  .media-lightbox-figure figcaption {
+    max-width: calc(100vw - 24px);
+  }
+}
